@@ -17,6 +17,12 @@ class MediaResource extends JsonResource
             'tahun' => $this->tahun,
             'description' => $this->description,
 
+            // Informasi gambar
+            'image' => $this->image,
+            'image_url' => $this->image
+                ? asset('storage/' . $this->image)
+                : null,
+
             'users' => $this->whenLoaded('users', function () {
                 return $this->users->map(function ($user) {
                     return [

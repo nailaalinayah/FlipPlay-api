@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Vibe Grid | FlipPlay</title>
+
+    <link href="./output.css" rel="stylesheet">
+    <link href="./the-vibe-grid.css" rel="stylesheet">
+
+    <script src="./api-config.js" defer></script>
+    <script src="./the-vibe-grid.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-800">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-blue-100 bg-white">
+        <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
+
+            <a href="./index.html" class="text-3xl font-extrabold text-blue-700">
+                Flip<span class="text-sky-400">Play.</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-5 text-sm font-semibold sm:text-base">
+                <a href="./index.html" class="hover:text-blue-600">Home</a>
+                <a href="./index.html#explore" class="hover:text-blue-600">Explore</a>
+                <a href="./the-vibe-grid.html" class="text-blue-700">The Vibe Grid</a>
+                <a href="./index.html#contact" class="hover:text-blue-600">Contact</a>
+                <a id="vibeLoginLink" href="./index.html?auth=login" class="hover:text-blue-600">Login</a>
+                <a id="vibeRegisterLink" href="./index.html?auth=register" class="hover:text-blue-600">Register</a>
+                <span id="vibeUserInfo" class="hidden rounded-full bg-blue-50 px-4 py-2 text-blue-800"></span>
+                <a id="vibeCreatorLink" href="./creator-studio.html" class="hidden rounded-full bg-blue-700 px-4 py-2 text-white shadow-sm hover:bg-blue-800">Creator Studio</a>
+                <button id="vibeLogoutButton" type="button" class="vibe-logout hidden">Logout</button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="vibe-hero">
+            <div class="vibe-hero-content">
+
+                <a href="./index.html" class="back-link">
+                    ← Kembali ke FlipPlay
+                </a>
+
+                <p class="eyebrow">FLIPPLAY PRESENTS · MEDIA COLLECTION</p>
+
+                <h1>
+                    The Vibe <span>Grid</span>
+                </h1>
+
+                <p class="hero-description">
+                    Temukan berbagai hiburan favoritmu di FlipPlay.
+                    Cari judul yang kamu sukai, pilih kategori sesuai
+                    suasana hatimu, dan jelajahi koleksi media yang tersedia.
+                </p>
+
+            </div>
+        </section>
+
+        <section id="anime-discovery" class="vibe-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR NEXT WATCH</p>
+                <h2>Explore Our Collection</h2>
+                <p>
+                    Gunakan pencarian atau filter di bawah untuk menemukan
+                    film, anime, series, dan berbagai koleksi hiburan lainnya.
+                </p>
+            </div>
+
+            <div class="anime-tools">
+
+                <label for="searchInput" class="search-label">
+                    Search Media
+                </label>
+
+                <div class="search-row">
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Ketik judul media..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="clearSearch"
+                        type="button"
+                        class="secondary-button"
+                    >
+                        Clear
+                    </button>
+                </div>
+
+                <p class="filter-heading">Choose Your Aura</p>
+
+                <div id="auraFilters" class="aura-filters">
+
+                    <button
+                        type="button"
+                        class="aura-btn active"
+                        data-aura="all"
+                        aria-pressed="true"
+                    >
+                        All Vibes
+                    </button>
+
+                    <button
+                        type="button"
+                        class="aura-btn"
+                        data-aura="energy"
+                        aria-pressed="false"
+                    >
+                        ⚡ Energy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="aura-btn"
+                        data-aura="melancholy"
+                        aria-pressed="false"
+                    >
+                        🌙 Melancholy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="aura-btn"
+                        data-aura="binge"
+                        aria-pressed="false"
+                    >
+                        🍿 Binge-worthy
+                    </button>
+
+                </div>
+
+                <div class="collection-toolbar">
+                    <button id="collectionFilter" type="button" class="collection-button hidden" aria-pressed="false">
+                        Koleksi Saya
+                    </button>
+                    <p id="collectionStatus" class="collection-status" role="status">
+                        Login untuk menyimpan media ke koleksi pribadi.
+                    </p>
+                </div>
+            </div>
+
+            <p id="resultCount" class="result-count" aria-live="polite">
+                Koleksi media akan dimuat...
+            </p>
+
+            <!-- Loading State -->
+            <div id="loading" class="state-message" role="status">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Sedang mengambil data media...</p>
+            </div>
+
+            <!-- Error State -->
+            <div
+                id="errorMessage"
+                class="state-message error-state hidden"
+                role="alert"
+            >
+                <h3>Yah, data belum bisa dimuat.</h3>
+
+                <p>
+                    Periksa koneksi atau pastikan server FlipPlay sedang berjalan,
+                    lalu coba lagi.
+                </p>
+
+                <button
+                    id="retryButton"
+                    type="button"
+                    class="retry-button"
+                >
+                    Coba Lagi
+                </button>
+            </div>
+
+            <!-- Empty State -->
+            <p id="emptyMessage" class="state-message hidden">
+                Media tidak ditemukan. Coba kata kunci atau filter lain.
+            </p>
+
+            <!-- Kartu media dari API Laravel -->
+            <div id="animeGrid" class="anime-grid"></div>
+
+            <p class="api-credit">
+                Data koleksi media disediakan oleh FlipPlay API.
+            </p>
+
+        </section>
+    </main>
+
+    <footer class="vibe-footer">
+        <a href="./index.html" class="footer-logo">
+            Flip<span>Play.</span>
+        </a>
+
+        <p>
+            The Vibe Grid · Explore your next favorite story.
+        </p>
+    </footer>
+
+</body>
+</html>

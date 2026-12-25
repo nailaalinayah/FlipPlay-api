@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio | FlipPlay</title>
+
+    <link href="./output.css" rel="stylesheet">
+    <link href="./creator-studio.css" rel="stylesheet">
+
+    <script src="./api-config.js" defer></script>
+    <script src="./creator.studio.js" defer></script>
+</head>
+
+<body class="text-slate-800">
+
+    <header class="bg-white border-b border-blue-100">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+
+            <a href="./index.html" class="text-3xl font-extrabold text-blue-700">
+                Flip<span class="text-sky-400">Play.</span>
+            </a>
+
+            <div class="creator-nav-actions">
+                <a href="./index.html" class="font-semibold hover:text-blue-600">
+                    Home
+                </a>
+
+                <span id="creatorName" class="text-blue-700 font-semibold"></span>
+
+                <button
+                    id="logoutButton"
+                    class="creator-logout-button">
+                    Logout
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <section class="creator-page-heading">
+            <p class="text-blue-600 font-semibold text-sm">
+                FLIPPLAY MANAGEMENT
+            </p>
+
+            <h1 class="text-3xl font-extrabold mt-2">
+                Creator Studio
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+                Kelola konten hiburan yang tersedia di FlipPlay.
+            </p>
+        </section>
+
+        <div
+            id="pageMessage"
+            class="hidden mb-6 p-4 rounded-lg bg-blue-50 text-blue-700">
+        </div>
+
+        <section class="creator-form-panel">
+
+            <h2 id="formTitle" class="text-xl font-bold mb-6">
+                Tambahkan Media Baru
+            </h2>
+
+            <form id="mediaForm" class="creator-form-grid">
+
+                <div>
+                    <label for="title" class="block font-semibold mb-2">
+                        Judul Media
+                    </label>
+
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        class="form-input"
+                        placeholder="Masukkan judul media"
+                        required>
+                    <p class="field-error hidden" data-validation-for="title" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="jenis" class="block font-semibold mb-2">
+                        Jenis Media
+                    </label>
+
+                    <select id="jenis" name="jenis" class="form-input" required>
+                        <option value="">Pilih jenis media</option>
+                        <option value="Anime">Anime</option>
+                        <option value="Film">Film</option>
+                        <option value="Series">Series</option>
+                        <option value="Manga">Manga</option>
+                        <option value="Light Novel">Light Novel</option>
+                    </select>
+                    <p class="field-error hidden" data-validation-for="jenis" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="genre" class="block font-semibold mb-2">
+                        Genre
+                    </label>
+
+                    <input
+                        id="genre"
+                        name="genre"
+                        type="text"
+                        class="form-input"
+                        placeholder="Contoh: Action, Adventure"
+                        required>
+                    <p class="field-error hidden" data-validation-for="genre" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="tahun" class="block font-semibold mb-2">
+                        Tahun
+                    </label>
+
+                    <input
+                        id="tahun"
+                        name="tahun"
+                        type="number"
+                        min="1900"
+                        class="form-input"
+                        placeholder="Contoh: 2025"
+                        required>
+                    <p class="field-error hidden" data-validation-for="tahun" role="alert"></p>
+                </div>
+
+                <div class="form-full-width">
+                    <label for="description" class="block font-semibold mb-2">
+                        Deskripsi
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        class="form-input"
+                        placeholder="Masukkan deskripsi media"
+                        required></textarea>
+                    <p class="field-error hidden" data-validation-for="description" role="alert"></p>
+                </div>
+
+                <div class="form-full-width">
+                    <label for="image" class="block font-semibold mb-2">
+                        Gambar Media
+                    </label>
+
+                    <input
+                        id="image"
+                        name="image"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="form-input">
+
+                    <p id="imageNote" class="text-sm text-slate-500 mt-2">
+                        Format JPG, PNG, atau WEBP. Maksimal 2 MB.
+                    </p>
+                    <p class="field-error hidden" data-validation-for="image" role="alert"></p>
+                </div>
+
+                <div class="form-full-width creator-form-actions">
+
+                    <button
+                        id="submitButton"
+                        type="submit"
+                        class="creator-submit-button">
+                        Tambahkan Media
+                    </button>
+
+                    <button
+                        id="cancelEditButton"
+                        type="button"
+                        class="hidden creator-cancel-button">
+                        Batal Edit
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+        <section>
+
+            <div class="creator-list-heading">
+
+                <div>
+                    <h2 class="text-2xl font-bold">
+                        Daftar Media
+                    </h2>
+
+                    <p class="creator-muted">
+                        Konten yang tersimpan di database FlipPlay.
+                    </p>
+                </div>
+
+                <button
+                    id="refreshButton"
+                    class="creator-refresh-button">
+                    Refresh
+                </button>
+
+            </div>
+
+            <p id="loadingMessage" class="creator-state-message">
+                Memuat data media...
+            </p>
+
+            <p id="emptyMessage" class="hidden creator-state-message">
+                Belum ada media yang ditambahkan.
+            </p>
+
+            <div
+                id="mediaGrid"
+                class="creator-media-grid">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="creator-footer">
+        <p>© 2026 FlipPlay. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

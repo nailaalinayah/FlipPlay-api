@@ -3,22 +3,28 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Media;
+use App\Http\Resources\MediaResource;
 use Illuminate\Http\Request;
 
 class CollectionController extends Controller
 {
+    public function index(Request $request)
+    {
+        return MediaResource::collection(
+            $request->user()->media()->latest('media.created_at')->get()
+        );
+    }
+
     // Menambahkan media ke koleksi user
-    public function attach(Request $request, $userId)
+    public function attach(Request $request)
     {
         $request->validate([
             'media_id' => 'required|exists:media,id',
         ]);
 
-        $user = User::findOrFail($userId);
+        $user = $request->user();
 
-        if ($user->media()->where('media_id', $request->media_id)->exists()) {
+        if ($user->media()->whereKey($request->media_id)->exists()) {
             return response()->json([
                 'message' => 'Media sudah ada di koleksi user',
             ], 409);
@@ -32,11 +38,11 @@ class CollectionController extends Controller
     }
 
     // Menghapus media dari koleksi user
-    public function detach($userId, $mediaId)
+    public function detach(Request $request, int $mediaId)
     {
-        $user = User::findOrFail($userId);
+        $user = $request->user();
 
-        if (!$user->media()->where('media_id', $mediaId)->exists()) {
+        if (!$user->media()->whereKey($mediaId)->exists()) {
             return response()->json([
                 'message' => 'Media tidak ditemukan dalam koleksi user',
             ], 404);

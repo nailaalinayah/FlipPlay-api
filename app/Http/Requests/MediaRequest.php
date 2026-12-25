@@ -14,7 +14,7 @@ class MediaRequest extends FormRequest
 
     public function rules(): array
     {
-        $mediaId = $this->route('media');
+        $mediaId = $this->route('medium') ?? $this->route('media');
 
         return [
             'title' => [
@@ -43,6 +43,12 @@ class MediaRequest extends FormRequest
                 'required',
                 'string',
             ],
+            'image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
         ];
     }
 
@@ -56,6 +62,9 @@ class MediaRequest extends FormRequest
             'tahun.required' => 'Tahun wajib diisi.',
             'tahun.integer' => 'Tahun harus berupa angka.',
             'description.required' => 'Deskripsi wajib diisi.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 }

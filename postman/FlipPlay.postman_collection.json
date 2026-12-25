@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "d92a8d89-129b-41fd-b21a-9187be05dc72",
+    "name": "FlipPlay API",
+    "description": "Authentication, public media, creator media, and authenticated personal collection endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "api_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "media_id", "value": "1" },
+    { "key": "email", "value": "reader@example.test" },
+    { "key": "password", "value": "password123" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FlipPlay Reader\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"password_confirmation\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{api_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{api_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "url": "{{api_url}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "url": "{{api_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public media",
+      "item": [
+        {
+          "name": "List media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/media"
+          }
+        },
+        {
+          "name": "Show media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/media/{{media_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creator media",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "List creator media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/creator/media"
+          }
+        },
+        {
+          "name": "Create media (optional image)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Example Media", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Adventure", "type": "text" },
+                { "key": "tahun", "value": "2025", "type": "text" },
+                { "key": "description", "value": "Example description.", "type": "text" },
+                { "key": "image", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{api_url}}/creator/media"
+          }
+        },
+        {
+          "name": "Show creator media",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/creator/media/{{media_id}}"
+          }
+        },
+        {
+          "name": "Update media",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "title", "value": "Updated Example Media", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Adventure", "type": "text" },
+                { "key": "tahun", "value": "2025", "type": "text" },
+                { "key": "description", "value": "Updated description.", "type": "text" }
+              ]
+            },
+            "url": "{{api_url}}/creator/media/{{media_id}}"
+          }
+        },
+        {
+          "name": "Delete media",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/creator/media/{{media_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Personal collection",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "List my collection",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/collection"
+          }
+        },
+        {
+          "name": "Save media to my collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{media_id}}\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{api_url}}/collection"
+          }
+        },
+        {
+          "name": "Remove media from my collection",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{api_url}}/collection/{{media_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}

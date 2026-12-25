@@ -6,52 +6,73 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\MediaRequest;
 use App\Http\Resources\MediaResource;
 use App\Models\Media;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
-    // Menampilkan semua media
     public function index()
     {
-        $media = Media::with('users')->get();
+        $media = Media::query()->latest()->get();
 
         return MediaResource::collection($media);
     }
 
-    // Menambahkan media baru
-    public function store(MediaRequest $request)
+    public function show($id)
     {
-        $media = Media::create($request->validated());
-
-        return response()->json([
-            'message' => 'Media berhasil ditambahkan',
-            'data' => new MediaResource($media),
-        ], 201);
-    }
-
-    // Menampilkan detail media
-    public function show(string $id)
-    {
-        $media = Media::with('users')->findOrFail($id);
+        $media = Media::findOrFail($id);
 
         return new MediaResource($media);
     }
 
-    // Mengubah media
-    public function update(MediaRequest $request, string $id)
+    public function store(MediaRequest $request)
+    {
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('media', 'public');
+        }
+
+        $media = Media::create($data);
+
+        $media->users()->syncWithoutDetaching([
+            auth('api')->id()
+        ]);
+
+        return response()->json([
+            'message' => 'Media berhasil ditambahkan',
+            'data' => new MediaResource($media->load('users')),
+        ], 201);
+    }
+
+    public function update(MediaRequest $request, $id)
     {
         $media = Media::findOrFail($id);
-        $media->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            if ($media->image) {
+                Storage::disk('public')->delete($media->image);
+            }
+
+            $data['image'] = $request->file('image')->store('media', 'public');
+        }
+
+        $media->update($data);
 
         return response()->json([
             'message' => 'Media berhasil diperbarui',
-            'data' => new MediaResource($media),
+            'data' => new MediaResource($media->load('users')),
         ]);
     }
 
-    // Menghapus media
-    public function destroy(string $id)
+    public function destroy($id)
     {
         $media = Media::findOrFail($id);
+
+        if ($media->image) {
+            Storage::disk('public')->delete($media->image);
+        }
+
         $media->delete();
 
         return response()->json([

@@ -13,6 +13,7 @@ class Media extends Model
     'genre',
     'tahun',
     'description',
+    'image',
 ];
 
     // Relasi many-to-many dengan User
