@@ -17,6 +17,17 @@
             border: 1px solid #dbeafe;
         }
 
+        #loginButton,
+        #userInfo,
+        #creatorStudioLink,
+        #logoutButton {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
         #creatorStudioLink {
             text-decoration: none;
         }
@@ -142,6 +153,78 @@
             border-radius: 12px;
             cursor: pointer;
         }
+
+        #toastNotification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            z-index: 10001;
+            width: min(440px, calc(100vw - 32px));
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1px solid #bbf7d0;
+            border-radius: 16px;
+            background: white;
+            color: #166534;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+            transform: translateX(-50%);
+        }
+
+        #toastNotification:not(.hidden) {
+            display: flex !important;
+            animation: toast-enter 180ms ease-out;
+        }
+
+        #toastNotification .toast-icon {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            place-items: center;
+            border-radius: 50%;
+            background: #dcfce7;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        #toastMessage {
+            flex: 1;
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        #dismissToast {
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        #dismissToast:hover {
+            color: #0f172a;
+        }
+
+        @keyframes toast-enter {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -8px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            #toastNotification {
+                top: 12px;
+            }
+        }
     </style>
 </head>
 
@@ -161,20 +244,13 @@
                 <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
             </ul>
 
-            <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-4 flex-wrap">
 
                 <button
                     id="loginButton"
                     type="button"
                     class="border border-blue-700 text-blue-700 px-5 py-2.5 rounded-full font-semibold hover:bg-blue-50">
                     Login
-                </button>
-
-                <button
-                    id="registerButton"
-                    type="button"
-                    class="bg-blue-700 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-800">
-                    Register
                 </button>
 
                 <span
@@ -484,6 +560,12 @@
             <p id="authMessage" class="mt-5 text-sm text-center" role="status"></p>
 
         </div>
+    </div>
+
+    <div id="toastNotification" class="hidden" role="status" aria-live="polite">
+        <span class="toast-icon" aria-hidden="true">✓</span>
+        <p id="toastMessage"></p>
+        <button id="dismissToast" type="button" aria-label="Tutup pemberitahuan">&times;</button>
     </div>
 
     <script src="./api-config.js"></script>

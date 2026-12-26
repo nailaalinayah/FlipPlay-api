@@ -13,7 +13,6 @@ const retryButton = document.querySelector("#retryButton");
 const collectionFilter = document.querySelector("#collectionFilter");
 const collectionStatus = document.querySelector("#collectionStatus");
 const vibeLoginLink = document.querySelector("#vibeLoginLink");
-const vibeRegisterLink = document.querySelector("#vibeRegisterLink");
 const vibeUserInfo = document.querySelector("#vibeUserInfo");
 const vibeCreatorLink = document.querySelector("#vibeCreatorLink");
 const vibeLogoutButton = document.querySelector("#vibeLogoutButton");
@@ -37,7 +36,6 @@ function updateAuthControls() {
 
     const isLoggedIn = Boolean(getToken() && user);
     vibeLoginLink.classList.toggle("hidden", isLoggedIn);
-    vibeRegisterLink.classList.toggle("hidden", isLoggedIn);
     vibeUserInfo.classList.toggle("hidden", !isLoggedIn);
     vibeLogoutButton.classList.toggle("hidden", !isLoggedIn);
     vibeCreatorLink.classList.toggle(

@@ -3,7 +3,6 @@ const API_URL = window.FLIPPLAY_API_URL;
 
 const authModal = document.querySelector("#authModal");
 const loginButton = document.querySelector("#loginButton");
-const registerButton = document.querySelector("#registerButton");
 const closeModal = document.querySelector("#closeModal");
 
 const loginForm = document.querySelector("#loginForm");
@@ -15,6 +14,9 @@ const showRegister = document.querySelector("#showRegister");
 const authTitle = document.querySelector("#authTitle");
 const authDescription = document.querySelector("#authDescription");
 const authMessage = document.querySelector("#authMessage");
+const toastNotification = document.querySelector("#toastNotification");
+const toastMessage = document.querySelector("#toastMessage");
+const dismissToast = document.querySelector("#dismissToast");
 
 const userInfo = document.querySelector("#userInfo");
 const logoutButton = document.querySelector("#logoutButton");
@@ -22,6 +24,8 @@ const creatorStudioLink = document.querySelector("#creatorStudioLink");
 const latestMediaGrid = document.querySelector("#latestMediaGrid");
 const latestMediaStatus = document.querySelector("#latestMediaStatus");
 const retryLatestMedia = document.querySelector("#retryLatestMedia");
+
+let toastTimeout;
 
 function getStoredUser() {
     try {
@@ -35,7 +39,6 @@ function updateNavbar() {
     const user = getStoredUser();
 
     loginButton.classList.toggle("hidden", Boolean(user));
-    registerButton.classList.toggle("hidden", Boolean(user));
     userInfo.classList.toggle("hidden", !user);
     logoutButton.classList.toggle("hidden", !user);
 
@@ -53,6 +56,20 @@ function showMessage(message, isError = false) {
     authMessage.textContent = message;
     authMessage.classList.toggle("is-error", isError);
     authMessage.classList.toggle("is-success", !isError);
+}
+
+function showNotification(message) {
+    window.clearTimeout(toastTimeout);
+    toastMessage.textContent = message;
+    toastNotification.classList.remove("hidden");
+    toastTimeout = window.setTimeout(() => {
+        toastNotification.classList.add("hidden");
+    }, 4500);
+}
+
+function dismissNotification() {
+    window.clearTimeout(toastTimeout);
+    toastNotification.classList.add("hidden");
 }
 
 function escapeHTML(value) {
@@ -163,9 +180,9 @@ function switchForm(type) {
 }
 
 loginButton.addEventListener("click", () => openModal("login"));
-registerButton.addEventListener("click", () => openModal("register"));
 
 closeModal.addEventListener("click", closeAuthModal);
+dismissToast.addEventListener("click", dismissNotification);
 
 showLogin.addEventListener("click", () => switchForm("login"));
 showRegister.addEventListener("click", () => switchForm("register"));
@@ -289,7 +306,7 @@ loginForm.addEventListener("submit", async (event) => {
             window.location.pathname + window.location.hash
         );
 
-        alert(`Selamat datang, ${user.name}!`);
+        showNotification(`Selamat datang, ${user.name}!`);
 
     } catch (error) {
         showMessage(error.message, true);
@@ -323,7 +340,7 @@ logoutButton.addEventListener("click", async () => {
         updateNavbar();
 
         logoutButton.disabled = false;
-        alert("Kamu berhasil logout.");
+        showNotification("Kamu berhasil logout.");
     }
 });
 
