@@ -14,6 +14,7 @@ const submitButton = document.querySelector("#submitButton");
 const cancelEditButton = document.querySelector("#cancelEditButton");
 const logoutButton = document.querySelector("#logoutButton");
 const refreshButton = document.querySelector("#refreshButton");
+const logoutNotification = document.querySelector("#logoutNotification");
 
 let mediaList = [];
 let editingId = null;
@@ -423,6 +424,8 @@ cancelEditButton.addEventListener("click", resetForm);
 refreshButton.addEventListener("click", loadMedia);
 
 logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+
     try {
         await fetch(`${API_URL}/auth/logout`, {
             method: "POST",
@@ -434,8 +437,10 @@ logoutButton.addEventListener("click", async () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
-        alert("Kamu berhasil logout.");
-        window.location.href = "./index.html";
+        logoutNotification.classList.remove("hidden");
+        window.setTimeout(() => {
+            window.location.href = "./index.html";
+        }, 1500);
     }
 });
 

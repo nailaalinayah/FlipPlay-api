@@ -13,6 +13,58 @@ body {
     display: none !important;
 }
 
+#logoutNotification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 10001;
+    display: flex;
+    width: min(440px, calc(100vw - 32px));
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    background: white;
+    color: #166534;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .18);
+    transform: translateX(-50%);
+}
+
+#logoutNotification:not(.hidden) {
+    animation: creator-toast-enter 180ms ease-out;
+}
+
+#logoutNotification .toast-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#logoutNotification p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+@keyframes creator-toast-enter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
 header {
     position: sticky;
     top: 0;
@@ -415,6 +467,10 @@ input[type="file"].form-input {
 }
 
 @media (max-width: 640px) {
+    #logoutNotification {
+        top: 12px;
+    }
+
     header nav {
         padding-top: 14px;
         padding-bottom: 14px;
